@@ -1,0 +1,13 @@
+worker0:
+  host: '192.168.3.17:10128'
+  description: 'rk3588-17'
+  layers:
+    - 'model.language_model.layers.0-15'
+    
+    
+
+worker1:
+  host: '192.168.3.18:10128'
+  description: 'rk3588-18'
+  layers:
+    - 'model.language_model.layers.16-30'

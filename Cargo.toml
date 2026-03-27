@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["spm-core", "spm-cli"]
+members = ["dial-core", "dial-cli"]
 
 [workspace.package]
 version = "0.1.0"
@@ -19,3 +19,6 @@ lto = true        # Enable link-time optimization
 codegen-units = 1 # Reduce number of codegen units to increase optimizations
 panic = 'abort'   # Abort on panic
 strip = true      # Strip symbols from binary*
+
+[patch.crates-io]
+rknpu2 = { path = "vendor/rknpu2" }

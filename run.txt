@@ -10,33 +10,14 @@
 cargo clean 清除缓存
 cargo build --release --features cuda  编译
 
+Qwen3-VL-8B-Instruct（本机示例）：
+  ./target/release/spm-cli --model /root/sdb/Qwen3-VL-8B-Instruct --api 0.0.0.0:8082 --topology topology_qwen3vl.yml
+  # 请求体支持多模态（base64）：
+  # curl http://127.0.0.1:8082/api/v1/chat/completions -H "Content-Type: application/json" -d '{"messages":[{"role":"user","content":[{"type":"text","text":"describe"},{"type":"image_base64","media_type":"image/png","data":"<BASE64>"}]}]}'
+
 服务器端执行指令：
   ./target/release/spm-cli  --mode worker 
   ./target/release/spm-cli  --mode worker --device 2  --address 0.0.0.0:10120
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -78,5 +59,4 @@ worker1:
   description: '87 server'
   layers:
     - 'model.layers.2-31'
-
 
